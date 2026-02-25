@@ -84,9 +84,6 @@ export default function PerformanceStory() {
 
     return (
         <div className="w-full bg-pagani-black flex flex-col relative z-20">
-            import AnimatedCounter from './AnimatedCounter';
-
-            // ... (keep the rest of the imports and StorySection as is, we'll replace the inner content below)
             {/* Section 1: Pure Performance */}
             <StorySection index={0} title={engine.title} image={engine.image}>
                 <div className="flex flex-col gap-6">
