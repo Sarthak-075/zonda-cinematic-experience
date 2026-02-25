@@ -78,8 +78,7 @@ export default function IntroOverlay({ isIntroVisible, onComplete }: IntroOverla
                                                 transition: { staggerChildren: 0.1, delayChildren: 0.5 }
                                             }
                                         }}
-                                        className="font-orbitron tracking-[0.2em] font-light text-shadow-sm text-4xl md:text-7xl font-bold text-pagani-gold drop-shadow-lg"
-                                    >
+                                        className="font-orbitron tracking-[0.2em] text-shadow-sm text-4xl md:text-7xl font-bold text-pagani-gold drop-shadow-lg"                                    >
                                         {letters.map((char, i) => (
                                             <motion.span
                                                 key={i}
@@ -104,7 +103,7 @@ export default function IntroOverlay({ isIntroVisible, onComplete }: IntroOverla
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{
                                         duration: 1.2,
-                                        delay: 2.0 + (index * 0.4), // Delay until after letters finish
+                                        delay: 2.8 + ((index - 1) * 0.4), // Wait for all letters to finish (~2.6s) + small buffer
                                         ease: [0.4, 0, 0.2, 1]
                                     }}
                                     className="font-orbitron uppercase tracking-[0.2em] font-light text-shadow-sm text-xl md:text-2xl text-white/80"
@@ -131,6 +130,6 @@ export default function IntroOverlay({ isIntroVisible, onComplete }: IntroOverla
                     </motion.div>
                 </motion.div>
             )}
-        </AnimatePresence>
+        </AnimatePresence >
     );
 }

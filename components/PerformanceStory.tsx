@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { carData } from '@/data/carData';
+import AnimatedCounter from './AnimatedCounter';
 
 interface SectionProps {
     title: string;
@@ -83,25 +84,42 @@ export default function PerformanceStory() {
 
     return (
         <div className="w-full bg-pagani-black flex flex-col relative z-20">
+            import AnimatedCounter from './AnimatedCounter';
+
+            // ... (keep the rest of the imports and StorySection as is, we'll replace the inner content below)
             {/* Section 1: Pure Performance */}
             <StorySection index={0} title={engine.title} image={engine.image}>
                 <div className="flex flex-col gap-6">
-                    {Object.entries(engine.specs).map(([key, value], i) => (
-                        <motion.div
-                            key={key}
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true, margin: "-50px" }}
-                            transition={{ duration: 0.8, delay: i * 0.1, ease: "easeOut" }}
-                            className="flex flex-col group"
-                        >
-                            <span className="font-rajdhani text-white/50 tracking-widest uppercase text-xs mb-1 group-hover:text-white/80 transition-colors uppercase">{key}</span>
-                            <span className="font-mono text-2xl text-pagani-gold group-hover:text-white transition-colors uppercase tracking-wider">{value}</span>
-                            {i < Object.entries(engine.specs).length - 1 && (
-                                <div className="w-full h-[1px] bg-gradient-to-r from-pagani-gold/20 to-transparent mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                            )}
-                        </motion.div>
-                    ))}
+                    {Object.entries(engine.specs).map(([key, value], i) => {
+                        // Extract numbers for animation if present (e.g., "750 HP" -> 750)
+                        const isNumeric = value.match(/\d+/);
+                        const numericValue = isNumeric ? parseInt(value.replace(/[^0-9]/g, '')) : 0;
+                        const prefix = value.split(/\d+/)[0] || "";
+                        const suffix = value.split(/\d+/)[1] || "";
+
+                        return (
+                            <motion.div
+                                key={key}
+                                initial={{ opacity: 0, x: -20 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true, margin: "-50px" }}
+                                transition={{ duration: 0.8, delay: i * 0.1, ease: "easeOut" }}
+                                className="flex flex-col group"
+                            >
+                                <span className="font-rajdhani text-white/50 tracking-widest uppercase text-xs mb-1 group-hover:text-white/80 transition-colors">{key}</span>
+                                <span className="font-mono text-2xl text-pagani-gold group-hover:text-white transition-colors uppercase tracking-wider">
+                                    {isNumeric && numericValue > 0 && !value.includes("6.0L") && !value.includes("20ms") && !value.includes("6-speed") ? (
+                                        <AnimatedCounter value={numericValue} prefix={prefix} suffix={suffix} />
+                                    ) : (
+                                        value
+                                    )}
+                                </span>
+                                {i < Object.entries(engine.specs).length - 1 && (
+                                    <div className="w-full h-[1px] bg-gradient-to-r from-pagani-gold/20 to-transparent mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                )}
+                            </motion.div>
+                        );
+                    })}
                 </div>
             </StorySection>
 
@@ -170,25 +188,47 @@ export default function PerformanceStory() {
                             className="flex items-baseline gap-4 border-b border-pagani-gold/30 pb-4 inline-block w-max"
                         >
                             <span className="font-orbitron font-bold text-7xl md:text-9xl text-pagani-gold tracking-tighter drop-shadow-[0_0_30px_rgba(212,175,55,0.4)]">
-                                {record.time}
+                                6:<AnimatedCounter value={47} duration={2.5} />
                             </span>
                             <span className="font-mono text-white/50 tracking-widest uppercase text-xl md:text-2xl">Lap Time</span>
                         </motion.div>
 
                         <div className="flex flex-col gap-4">
-                            {record.specs.map((spec, i) => (
-                                <motion.div
-                                    key={i}
-                                    initial={{ opacity: 0, x: -20 }}
-                                    whileInView={{ opacity: 1, x: 0 }}
-                                    viewport={{ once: true, margin: "-50px" }}
-                                    transition={{ duration: 0.8, delay: 0.4 + (i * 0.1), ease: "easeOut" }}
-                                    className="flex items-center gap-4"
-                                >
-                                    <span className="w-4 h-[1px] bg-pagani-gold/50"></span>
-                                    <span className="font-rajdhani text-xl tracking-widest uppercase text-white/80">{spec}</span>
-                                </motion.div>
-                            ))}
+                            {record.specs.map((spec, i) => {
+                                // Extract numbers for animation if present (e.g., "350+ km/h" -> 350)
+                                // Skip animating the year "(2010)" to keep it subtle
+                                const shouldAnimate = spec.includes("350") || spec.includes("3 seconds");
+                                const numericValue = shouldAnimate ? parseInt(spec.replace(/[^0-9]/g, '')) : 0;
+
+                                // Parse out the prefixes and suffixes for the spec string
+                                let prefix = spec;
+                                let suffix = "";
+                                if (shouldAnimate) {
+                                    const parts = spec.split(/\d+/);
+                                    prefix = parts[0] || "";
+                                    suffix = parts.slice(1).join("").replace(/^\+/, "+"); // preserve + if it follows number immediately
+                                }
+
+                                return (
+                                    <motion.div
+                                        key={i}
+                                        initial={{ opacity: 0, x: -20 }}
+                                        whileInView={{ opacity: 1, x: 0 }}
+                                        viewport={{ once: true, margin: "-50px" }}
+                                        transition={{ duration: 0.8, delay: 0.4 + (i * 0.1), ease: "easeOut" }}
+                                        className="flex items-center gap-4"
+                                    >
+                                        <span className="w-4 h-[1px] bg-pagani-gold/50"></span>
+                                        <span className="font-rajdhani text-xl tracking-widest uppercase text-white/80">
+                                            {shouldAnimate ? (
+                                                <AnimatedCounter value={numericValue} prefix={prefix} suffix={suffix} />
+                                            ) : (
+                                                spec
+                                            )}
+                                        </span>
+                                    </motion.div>
+                                );
+                            })}
                         </div>
                     </div>
                 </StorySection>
