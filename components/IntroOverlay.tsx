@@ -62,21 +62,57 @@ export default function IntroOverlay({ isIntroVisible, onComplete }: IntroOverla
                     <div className="absolute inset-0 z-0 overflow-hidden mix-blend-screen opacity-50"></div>
 
                     <div className="z-10 flex flex-col items-center gap-4 text-center px-4">
-                        {taglines.map((tagline, index) => (
-                            <motion.h2
-                                key={index}
-                                initial={{ opacity: 0, y: 30, letterSpacing: "1em" }}
-                                animate={{ opacity: 1, y: 0, letterSpacing: "0.2em" }}
-                                transition={{
-                                    duration: 1.2,
-                                    delay: 0.5 + (index * 0.8),
-                                    ease: [0.4, 0, 0.2, 1]
-                                }}
-                                className={`font-orbitron uppercase tracking-[0.2em] font-light text-shadow-sm ${index === 0 ? 'text-4xl md:text-7xl font-bold text-pagani-gold drop-shadow-lg' : 'text-xl md:text-2xl text-white/80'}`}
-                            >
-                                {tagline}
-                            </motion.h2>
-                        ))}
+                        {taglines.map((tagline, index) => {
+                            if (index === 0) {
+                                // Letter-by-letter animation for "PAGANI ZONDA R"
+                                const letters = tagline.split("");
+                                return (
+                                    <motion.h1
+                                        key={index}
+                                        initial="hidden"
+                                        animate="visible"
+                                        variants={{
+                                            hidden: { opacity: 0 },
+                                            visible: {
+                                                opacity: 1,
+                                                transition: { staggerChildren: 0.1, delayChildren: 0.5 }
+                                            }
+                                        }}
+                                        className="font-orbitron tracking-[0.2em] font-light text-shadow-sm text-4xl md:text-7xl font-bold text-pagani-gold drop-shadow-lg"
+                                    >
+                                        {letters.map((char, i) => (
+                                            <motion.span
+                                                key={i}
+                                                variants={{
+                                                    hidden: { opacity: 0, y: 20 },
+                                                    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.4, 0, 0.2, 1] } }
+                                                }}
+                                                className="inline-block"
+                                            >
+                                                {char === " " ? "\u00A0" : char}
+                                            </motion.span>
+                                        ))}
+                                    </motion.h1>
+                                );
+                            }
+
+                            // Subtitle fade-in for the rest
+                            return (
+                                <motion.h2
+                                    key={index}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{
+                                        duration: 1.2,
+                                        delay: 2.0 + (index * 0.4), // Delay until after letters finish
+                                        ease: [0.4, 0, 0.2, 1]
+                                    }}
+                                    className="font-orbitron uppercase tracking-[0.2em] font-light text-shadow-sm text-xl md:text-2xl text-white/80"
+                                >
+                                    {tagline}
+                                </motion.h2>
+                            );
+                        })}
                     </div>
 
                     {/* Scroll Indicator */}

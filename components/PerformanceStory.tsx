@@ -47,9 +47,28 @@ const StorySection = ({ title, image, children, index }: SectionProps) => {
                 >
                     <div className="flex flex-col gap-4">
                         <span className="font-mono text-pagani-gold tracking-widest text-sm uppercase">0{index + 1} // Exhibit</span>
-                        <h2 className="font-orbitron font-light text-4xl md:text-6xl text-white tracking-[0.2em] leading-tight drop-shadow-xl">
-                            {title}
-                        </h2>
+                        <motion.h2
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true, margin: "-100px" }}
+                            variants={{
+                                visible: { transition: { staggerChildren: 0.15 } }
+                            }}
+                            className="font-orbitron font-light text-4xl md:text-6xl text-white tracking-[0.2em] leading-tight drop-shadow-xl flex gap-x-4 flex-wrap"
+                        >
+                            {title.split(" ").map((word, i) => (
+                                <motion.span
+                                    key={i}
+                                    variants={{
+                                        hidden: { opacity: 0, y: 20 },
+                                        visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.4, 0, 0.2, 1] } }
+                                    }}
+                                    className="inline-block"
+                                >
+                                    {word}
+                                </motion.span>
+                            ))}
+                        </motion.h2>
                         <div className="w-16 h-[1px] bg-pagani-gold/50 my-2"></div>
                     </div>
                     {children}
