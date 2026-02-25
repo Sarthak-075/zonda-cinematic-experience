@@ -1,36 +1,162 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pagani Zonda R -- Cinematic Experience
 
-## Getting Started
+An immersive, scroll-driven, cinematic web experience showcasing the
+legendary Pagani Zonda R --- a track-only hypercar engineered without
+compromise.
 
-First, run the development server:
+Live Website: https://zonda-cinematic-experience.vercel.app/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+------------------------------------------------------------------------
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Overview
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This project is a high-performance, visually rich automotive showcase
+built with a scroll-controlled frame animation system and layered
+cinematic storytelling.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The experience combines:
 
-## Learn More
+-   240-frame scroll-synced canvas animation
+-   HUD-style telemetry overlays
+-   Animated performance data visualization
+-   Cinematic transitions and parallax effects
+-   Premium typography and motion design
 
-To learn more about Next.js, take a look at the following resources:
+The goal was to create a digital hypercar exhibition --- not just a
+website.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+------------------------------------------------------------------------
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## About the Pagani Zonda R
 
-## Deploy on Vercel
+The Pagani Zonda R is an extreme, track-only supercar manufactured by
+the Italian firm Pagani. Debuted in 2007, it was designed without
+road-legal constraints and built as a pure expression of performance.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Key Specifications
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+-   Engine: 6.0L Mercedes-AMG M120 V12\
+-   Power: 750 HP (559 kW)\
+-   Torque: 710 Nm\
+-   Transmission: 6-speed sequential (20ms shifts)\
+-   Weight: \~1,070 kg\
+-   0--100 km/h: Under 3 seconds\
+-   Top Speed: 350+ km/h\
+-   Production: 10--15 units\
+-   Nürburgring Record (2010): 6:47 lap time
+
+------------------------------------------------------------------------
+
+## Tech Stack
+
+-   Next.js 14 (App Router, TypeScript)
+-   Tailwind CSS v4
+-   Framer Motion
+-   HTML5 Canvas (Scroll-synced frame animation)
+-   Vercel (Deployment)
+
+------------------------------------------------------------------------
+
+## Core Features
+
+### Scroll-Controlled Frame Animation
+
+240 high-resolution frames rendered via HTML5 Canvas and synchronized
+with scroll progress using Framer Motion.
+
+### Cinematic Section Transitions
+
+Smooth fade-to-black effects, lighting tone shifts, and layered parallax
+movement.
+
+### Telemetry-Style UI
+
+Dynamic animated performance data, radial meters, counters, and
+precision-styled instrumentation overlays.
+
+### Performance Intelligence
+
+Animated horsepower curves, torque meters, and dynamic numeric counters.
+
+### Responsive & Optimized
+
+-   Retina / High-DPI canvas rendering
+-   Image preloading
+-   GPU-accelerated animations
+-   Smooth 60fps scroll performance
+
+------------------------------------------------------------------------
+
+## Project Structure
+
+    app/
+      layout.tsx
+      page.tsx
+      globals.css
+
+    components/
+      Navbar.tsx
+      ZondaScrollCanvas.tsx
+      ZondaExperience.tsx
+      SpecsGrid.tsx
+      Gallery.tsx
+      Footer.tsx
+
+    data/
+      carData.ts
+
+    public/
+      PaganiFrames/
+      images/
+
+------------------------------------------------------------------------
+
+## Installation
+
+Clone the repository:
+
+    git clone <your-repo-url>
+    cd zonda-cinematic-experience
+
+Install dependencies:
+
+    npm install
+
+Run development server:
+
+    npm run dev
+
+Build for production:
+
+    npm run build
+
+------------------------------------------------------------------------
+
+## Design Philosophy
+
+This project focuses on:
+
+-   Mechanical precision in animation timing
+-   Data-driven storytelling
+-   Cinematic pacing
+-   Minimal yet aggressive visual language
+-   Performance-first engineering
+
+It aims to feel like interacting with a €1.5M track weapon --- not
+browsing a webpage.
+
+------------------------------------------------------------------------
+
+## Future Enhancements
+
+-   3D model integration (Three.js)
+-   Advanced lighting transitions
+-   Ambient audio experience
+-   Expanded performance telemetry dashboard
+
+------------------------------------------------------------------------
+
+## License
+
+This project is for educational and portfolio purposes only. Pagani and
+Zonda R trademarks belong to their respective owners.
